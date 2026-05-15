@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人战略产品体系 | AI时代的战略导航</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style type="text/tailwindcss">
+        @layer base {
+            :root {
+                --green-deep: #0a1f0a;
+                --green-mid: #143d14;
+                --green-accent: #059669;
+                --green-light: #6ee7b7;
+                --green-glow: #a7f3d0;
+                --glass-bg: rgba(255, 255, 255, 0.03);
+                --glass-border: rgba(255, 255, 255, 0.08);
+                --glass-highlight: rgba(255, 255, 255, 0.12);
+            }
+            body {
+                font-family: 'Noto Sans SC', sans-serif;
+                background: linear-gradient(135deg, #050f05 0%, #0a1f0a 30%, #143d14 70%, #0f2810 100%);
+                color: #d1fae5;
+                overflow-x: hidden;
+            }
+            h1, h2, h3, .serif {
+                font-family: 'Noto Serif SC', serif;
+            }
+        }
+        @layer components {
+            .glass-card {
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 var(--glass-highlight);
+            }
+            .glass-card-hover:hover {
+                background: rgba(255, 255, 255, 0.05);
+                border-color: rgba(110, 231, 183, 0.3);
+                box-shadow: 
+                    0 20px 60px rgba(5, 150, 105, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+                transform: translateY(-4px);
+            }
+            .green-glow {
+                box-shadow: 0 0 60px rgba(5, 150, 105, 0.3), 0 0 120px rgba(5, 150, 105, 0.1);
+            }
+            .text-gradient {
+                background: linear-gradient(135deg, #a7f3d0 0%, #6ee7b7 50%, #059669 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .text-gradient-gold {
+                background: linear-gradient(135deg, #fde68a 0%, #fbbf24 50%, #d97706 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .status-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px 14px;
+                border-radius: 9999px;
+                font-size: 0.85rem;
+                font-weight: 500;
+                letter-spacing: 0.02em;
+            }
+            .status-on-sale {
+                background: rgba(34, 197, 94, 0.15);
+                color: #4ade80;
+                border: 1px solid rgba(34, 197, 94, 0.3);
+            }
+            .status-coming-soon-6 {
+                background: rgba(251, 191, 36, 0.15);
+                color: #fbbf24;
+                border: 1px solid rgba(251, 191, 36, 0.3);
+            }
+            .status-coming-soon-7 {
+                background: rgba(110, 231, 183, 0.15);
+                color: #a7f3d0;
+                border: 1px solid rgba(110, 231, 183, 0.3);
+            }
+            .status-discontinued {
+                background: rgba(148, 163, 184, 0.15);
+                color: #94a3b8;
+                border: 1px solid rgba(148, 163, 184, 0.3);
+            }
+            .orbit {
+                animation: orbit 20s linear infinite;
+            }
+            @keyframes orbit {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+            .float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+            }
+            .pulse-glow {
+                animation: pulseGlow 3s ease-in-out infinite;
+            }
+            @keyframes pulseGlow {
+                0%, 100% { box-shadow: 0 0 20px rgba(5, 150, 105, 0.3); }
+                50% { box-shadow: 0 0 40px rgba(5, 150, 105, 0.6); }
+            }
+            .grid-bg {
+                background-image: 
+                    linear-gradient(rgba(5, 150, 105, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(5, 150, 105, 0.05) 1px, transparent 1px);
+                background-size: 60px 60px;
+            }
+            .comparison-row {
+                transition: all 0.3s ease;
+            }
+            .comparison-row:hover {
+                background: rgba(5, 150, 105, 0.08);
+            }
+            .comparison-cell {
+                transition: all 0.3s ease;
+            }
+            .comparison-row:hover .comparison-cell {
+                color: #d1fae5;
+            }
+            .methodology-tag {
+                background: linear-gradient(135deg, rgba(5, 150, 105, 0.2), rgba(110, 231, 183, 0.1));
+                border: 1px solid rgba(110, 231, 183, 0.3);
+                color: #a7f3d0;
+            }
+            .particle {
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                background: rgba(167, 243, 208, 0.6);
+                border-radius: 50%;
+                pointer-events: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+    <!-- 动态粒子背景 -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- 网格背景 -->
+    <div class="fixed inset-0 grid-bg pointer-events-none z-0 opacity-50"></div>
+
+    <!-- 浮动装饰元素 -->
+    <div class="fixed top-20 left-10 w-72 h-72 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none z-0 float"></div>
+    <div class="fixed bottom-20 right-10 w-96 h-96 bg-green-600/10 rounded-full blur-3xl pointer-events-none z-0 float" style="animation-delay: -3s;"></div>
+    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-900/5 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+    <!-- 导航 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                    <i data-lucide="compass" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-gradient serif tracking-wide">个人战略</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-green-200/70">
+                <a href="#panorama" class="hover:text-green-300 transition-colors">全景体系</a>
+                <a href="#comparison" class="hover:text-green-300 transition-colors">产品对比</a>
+                <a href="#methodology" class="hover:text-green-300 transition-colors">方法论</a>
+                <a href="#timeline" class="hover:text-green-300 transition-colors">发售时间</a>
+            </div>
+            <button class="px-5 py-2 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 text-white text-sm font-medium hover:shadow-lg hover:shadow-emerald-500/40 transition-all hover:scale-105 active:scale-95">
+                立即咨询
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 pt-32 pb-20 px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8 opacity-0" id="hero-badge">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="text-sm text-green-200">AI时代个人战略导航系统</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight opacity-0" id="hero-title">
+                <span class="text-gradient serif">个人战略</span>
+                <br>
+                <span class="text-white/90 serif">产品体系</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-green-200/60 max-w-2xl mx-auto mb-12 leading-relaxed opacity-0" id="hero-desc">
+                从入门启蒙到高阶实战，从线上轻量到线下深度，<br class="hidden md:block">
+                构建属于你的AI时代战略竞争力
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 opacity-0" id="hero-cta">
+                <a href="#panorama" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 text-white font-semibold hover:shadow-2xl hover:shadow-emerald-500/40 transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+                    <span>探索产品体系</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a href="#comparison" class="px-8 py-4 rounded-2xl glass-card text-green-200 font-semibold hover:bg-white/5 transition-all flex items-center gap-2">
+                    <span>对比选购</span>
+                    <i data-lucide="git-compare" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 装饰性轨道元素 -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-emerald-500/10 rounded-full pointer-events-none opacity-0" id="orbit-1">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-emerald-400/50 rounded-full blur-sm"></div>
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-green-500/10 rounded-full pointer-events-none opacity-0" id="orbit-2" style="animation-direction: reverse;">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-green-400/50 rounded-full blur-sm"></div>
+        </div>
+    </section>
+
+    <!-- 全景图 Section -->
+    <section id="panorama" class="relative z-10 py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4 opacity-0 section-title">个人战略全景图</h2>
+                <p class="text-green-200/50 opacity-0 section-subtitle">从认知启蒙到专业认证，四级产品体系覆盖全周期成长</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 探索周 -->
+                <div class="glass-card rounded-3xl p-6 glass-card-hover transition-all duration-500 opacity-0 product-card" data-index="0">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center border border-green-500/30">
+                            <i data-lucide="search" class="w-6 h-6 text-green-400"></i>
+                        </div>
+                        <span class="status-badge status-on-sale">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                            已发售
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">探索周</h3>
+                    <p class="text-sm text-green-200/50 mb-4">AI时代的个人战略 · 入门启蒙</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">周期</span>
+                            <span class="text-green-200 font-medium">7天</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">直播时长</span>
+                            <span class="text-green-200 font-medium">30分钟/天</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">形式</span>
+                            <span class="text-green-200 font-medium">5学习日+2探索日</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-2xl font-bold text-gradient">¥98</span>
+                            <span class="text-xs text-green-200/40">轻量友好</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 职业篇/家庭篇等 -->
+                <div class="glass-card rounded-3xl p-6 glass-card-hover transition-all duration-500 opacity-0 product-card relative overflow-hidden" data-index="1">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center justify-between mb-4 relative">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 flex items-center justify-center border border-amber-500/30">
+                            <i data-lucide="briefcase" class="w-6 h-6 text-amber-400"></i>
+                        </div>
+                        <span class="status-badge status-coming-soon-6">
+                            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                            6月发售
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">职业篇/家庭篇</h3>
+                    <p class="text-sm text-green-200/50 mb-4">AI时代的个人战略 · 进阶深度</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">周期</span>
+                            <span class="text-green-200 font-medium">14-21天</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">直播时长</span>
+                            <span class="text-green-200 font-medium">30分钟/天</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">定位</span>
+                            <span class="text-green-200 font-medium">职场突围</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-2xl font-bold text-gradient-gold">¥398</span>
+                            <span class="text-xs text-green-200/40">中高强度</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 落地实战营 -->
+                <div class="glass-card rounded-3xl p-6 glass-card-hover transition-all duration-500 opacity-0 product-card relative overflow-hidden" data-index="2">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl"></div>
+                    <div class="flex items-center justify-between mb-4 relative">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-green-600/20 flex items-center justify-center border border-emerald-500/30">
+                            <i data-lucide="target" class="w-6 h-6 text-emerald-400"></i>
+                        </div>
+                        <span class="status-badge status-coming-soon-7">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            7月发售
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">落地实战营</h3>
+                    <p class="text-sm text-green-200/50 mb-4">个人战略 · 线下+线上融合</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">周期</span>
+                            <span class="text-green-200 font-medium">线下+线上</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">形式</span>
+                            <span class="text-green-200 font-medium">深度实战</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">特色</span>
+                            <span class="text-green-200 font-medium">班级运营</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-2xl font-bold text-gradient">¥3,000~10,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 规划师 -->
+                <div class="glass-card rounded-3xl p-6 glass-card-hover transition-all duration-500 opacity-0 product-card relative overflow-hidden" data-index="3">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl"></div>
+                    <div class="flex items-center justify-between mb-4 relative">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-green-600/20 flex items-center justify-center border border-emerald-500/30">
+                            <i data-lucide="award" class="w-6 h-6 text-emerald-400"></i>
+                        </div>
+                        <span class="status-badge status-coming-soon-7">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            7月发售
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">个人战略规划师</h3>
+                    <p class="text-sm text-green-200/50 mb-4">专业认证 · 长期陪伴</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">周期</span>
+                            <span class="text-green-200 font-medium">1年+</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">形式</span>
+                            <span class="text-green-200 font-medium">系统认证</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-green-200/40">价值</span>
+                            <span class="text-green-200 font-medium">职业认证</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/5">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-2xl font-bold text-gradient">¥20,000~50,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第一梯度产品对比 -->
+    <section id="comparison" class="relative z-10 py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4 opacity-0 section-title">第一梯度产品对比</h2>
+                <p class="text-purple-200/50 opacity-0 section-subtitle">探索营、探索周、职业篇详细参数对照</p>
+            </div>
+
+            <div class="glass-card rounded-3xl overflow-hidden opacity-0" id="comparison-table">
+                <!-- 表头 -->
+                <div class="grid grid-cols-4 gap-0 border-b border-white/10">
+                    <div class="p-6 bg-white/5">
+                        <span class="text-sm font-semibold text-purple-200/60 uppercase tracking-wider">对比维度</span>
+                    </div>
+                    <div class="p-6 bg-white/3 border-l border-white/5 text-center">
+                        <div class="inline-flex items-center gap-2 mb-2">
+                            <span class="status-badge status-discontinued text-xs">
+                                <i data-lucide="x-circle" class="w-3 h-3"></i>
+                                已停售
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white/50">探索营</h3>
+                        <p class="text-xs text-purple-200/30 mt-1">老产品</p>
+                    </div>
+                    <div class="p-6 bg-purple-500/10 border-l border-white/5 text-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-b from-purple-500/10 to-transparent pointer-events-none"></div>
+                        <div class="relative">
+                            <div class="inline-flex items-center gap-2 mb-2">
+                                <span class="status-badge status-on-sale text-xs">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                                    已发售
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">探索周</h3>
+                            <p class="text-xs text-purple-300/60 mt-1">新产品 · 推荐</p>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white/3 border-l border-white/5 text-center">
+                        <div class="inline-flex items-center gap-2 mb-2">
+                            <span class="status-badge status-coming-soon-6 text-xs">
+                                <i data-lucide="clock" class="w-3 h-3"></i>
+                                6月发售
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">职业篇</h3>
+                        <p class="text-xs text-purple-200/30 mt-1">深度进阶</p>
+                    </div>
+                </div>
+
+                <!-- 表格内容 -->
+                <div class="divide-y divide-white/5">
+                    <!-- 价格 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-medium text-purple-200/70">价格 / 周期</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-white/40 line-through">198元 / 14天</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center bg-purple-500/5">
+                            <span class="text-lg font-bold text-green-400">98元 / 7天</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm font-bold text-amber-400">398元 / 14-21天</span>
+                        </div>
+                    </div>
+
+                    <!-- 形式 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-medium text-purple-200/70">学习形式</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-white/50">7学习日+7探索日</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center bg-purple-500/5">
+                            <span class="text-sm text-purple-200 font-medium">5学习日+2探索日</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-purple-200/70">学习日+探索日（待定）</span>
+                        </div>
+                    </div>
+
+                    <!-- 时长 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-medium text-purple-200/70">直播时长</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-white/50">60分钟（中高强度）</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center bg-purple-500/5">
+                            <span class="text-sm text-green-300 font-medium">30分钟（轻量友好）</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-purple-200/70">30分钟（中高强度）</span>
+                        </div>
+                    </div>
+
+                    <!-- 定位 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-medium text-purple-200/70">产品定位</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-white/50">入门-人生重塑</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center bg-purple-500/5">
+                            <span class="text-sm text-purple-200 font-medium">入门-战略启蒙</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-amber-300 font-medium">进阶-职场突围</span>
+                        </div>
+                    </div>
+
+                    <!-- 方法论 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-medium text-purple-200/70">核心方法论</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 text-center">
+                            <div class="methodology-tag inline-block px-3 py-1.5 rounded-lg text-xs mb-1">
+                                画面-路线-善缘-机制
+                            </div>
+                            <p class="text-xs text-white/40">以立志为主的深度方法论</p>
+                        </div>
+                        <div class="p-5 border-l border-white/5 text-center bg-purple-500/5">
+                            <div class="methodology-tag inline-block px-3 py-1.5 rounded-lg text-xs mb-1 border-purple-400/50">
+                                主-见-点-线-面
+                            </div>
+                            <p class="text-xs text-purple-300/70">以战略为主的全新方法论</p>
+                        </div>
+                        <div class="p-5 border-l border-white/5 text-center">
+                            <div class="methodology-tag inline-block px-3 py-1.5 rounded-lg text-xs mb-1 border-amber-400/50">
+                                主-见-点-线-面
+                            </div>
+                            <p class="text-xs text-purple-200/50">以战略为主的全新方法论</p>
+                        </div>
+                    </div>
+
+                    <!-- 核心差异 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-medium text-purple-200/70">核心差异</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 text-center">
+                            <p class="text-sm text-white/50">侧重立志<br>解决根本动力问题</p>
+                        </div>
+                        <div class="p-5 border-l border-white/5 text-center bg-purple-500/5">
+                            <p class="text-sm text-purple-200 font-medium">侧重快速应用<br>解决当下迷茫</p>
+                        </div>
+                        <div class="p-5 border-l border-white/5 text-center">
+                            <p class="text-sm text-amber-200/80">侧重战略转化<br>职场竞争优势</p>
+                        </div>
+                    </div>
+
+                    <!-- AI应用 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-medium text-purple-200/70">AI应用</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-white/50">多个独立工具</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center bg-purple-500/5">
+                            <span class="text-sm text-purple-200 font-medium">整体辅助系统</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-purple-200/70">辅助升级系统</span>
+                        </div>
+                    </div>
+
+                    <!-- 运营方式 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-medium text-purple-200/70">运营方式</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-white/50">班级运营</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center bg-purple-500/5">
+                            <span class="text-sm text-purple-200 font-medium">社群陪伴</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-purple-200/70">班级运营</span>
+                        </div>
+                    </div>
+
+                    <!-- 面向人群 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-medium text-purple-200/70">面向人群</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-white/50">新老皆宜</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center bg-purple-500/5">
+                            <span class="text-sm text-purple-200 font-medium">倾向新同学</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-purple-200/70">有基础的同学</span>
+                        </div>
+                    </div>
+
+                    <!-- 选购建议 -->
+                    <div class="grid grid-cols-4 gap-0 comparison-row bg-gradient-to-r from-transparent via-purple-500/5 to-transparent">
+                        <div class="p-5 flex items-center">
+                            <span class="text-sm font-bold text-purple-300">选购建议</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-white/30">—</span>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center bg-purple-500/10">
+                            <div class="text-center">
+                                <span class="text-sm text-green-400 font-semibold block">推荐零基础加入</span>
+                                <span class="text-xs text-purple-300/60">老同学也可学习</span>
+                            </div>
+                        </div>
+                        <div class="p-5 border-l border-white/5 flex items-center justify-center">
+                            <span class="text-sm text-amber-400/80 font-medium">建议先完成入门级课程</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 方法论展示 -->
+    <section id="methodology" class="relative z-10 py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4 opacity-0 section-title">战略方法论体系</h2>
+                <p class="text-purple-200/50 opacity-0 section-subtitle">从立志到战略，双轨并行的人生导航系统</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 老方法论 -->
+                <div class="glass-card rounded-3xl p-8 opacity-0 methodology-card">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-500/20 to-gray-600/20 flex items-center justify-center border border-slate-500/30">
+                            <i data-lucide="book-open" class="w-7 h-7 text-slate-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white/70">探索营方法论</h3>
+                            <span class="text-xs text-slate-400">以立志为主的深度方法论</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center flex-shrink-0 border border-blue-500/30">
+                                <span class="text-sm font-bold text-blue-400">画</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white/80 mb-1">画面</h4>
+                                <p class="text-sm text-purple-200/40">构建人生愿景画面，明确方向感</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500/20 to-green-500/20 flex items-center justify-center flex-shrink-0 border border-emerald-500/30">
+                                <span class="text-sm font-bold text-emerald-400">路</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white/80 mb-1">路线</h4>
+                                <p class="text-sm text-purple-200/40">规划实现路径，分解阶段目标</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500/20 to-yellow-500/20 flex items-center justify-center flex-shrink-0 border border-amber-500/30">
+                                <span class="text-sm font-bold text-amber-400">善</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white/80 mb-1">善缘</h4>
+                                <p class="text-sm text-purple-200/40">积累人脉资源，构建支持网络</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500/20 to-red-500/20 flex items-center justify-center flex-shrink-0 border border-rose-500/30">
+                                <span class="text-sm font-bold text-rose-400">机</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white/80 mb-1">机制</h4>
+                                <p class="text-sm text-purple-200/40">建立执行机制，保障持续行动</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 新方法论 -->
+                <div class="glass-card rounded-3xl p-8 opacity-0 methodology-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="flex items-center gap-4 mb-6 relative">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-600/20 flex items-center justify-center border border-purple-500/30 pulse-glow">
+                            <i data-lucide="zap" class="w-7 h-7 text-purple-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">全新战略方法论</h3>
+                            <span class="text-xs text-purple-300/70">探索周 & 职业篇通用</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 relative">
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500/30 to-violet-500/30 flex items-center justify-center flex-shrink-0 border border-purple-400/40">
+                                <span class="text-sm font-bold text-purple-300">主</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-purple-200 mb-1">主见</h4>
+                                <p class="text-sm text-purple-200/50">建立独立思考，形成战略主见</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500/30 to-blue-500/30 flex items-center justify-center flex-shrink-0 border border-indigo-400/40">
+                                <span class="text-sm font-bold text-indigo-300">见</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-purple-200 mb-1">洞见</h4>
+                                <p class="text-sm text-purple-200/50">洞察本质规律，发现关键机会</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-fuchsia-500/30 to-pink-500/30 flex items-center justify-center flex-shrink-0 border border-fuchsia-400/40">
+                                <span class="text-sm font-bold text-fuchsia-300">点</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-purple-200 mb-1">切入点</h4>
+                                <p class="text-sm text-purple-200/50">找到破局关键点，精准发力</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/30 to-teal-500/30 flex items-center justify-center flex-shrink-0 border border-cyan-400/40">
+                                <span class="text-sm font-bold text-cyan-300">线</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-purple-200 mb-1">时间线</h4>
+                                <p class="text-sm text-purple-200/50">规划阶段路径，串联成长节点</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500/30 to-orange-500/30 flex items-center justify-center flex-shrink-0 border border-amber-400/40">
+                                <span class="text-sm font-bold text-amber-300">面</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-purple-200 mb-1">全局面</h4>
+                                <p class="text-sm text-purple-200/50">构建系统视角，统筹多维资源</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 发售时间轴 -->
+    <section id="timeline" class="relative z-10 py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4 opacity-0 section-title">发售时间轴</h2>
+                <p class="text-purple-200/50 opacity-0 section-subtitle">清晰掌握产品上线节奏，提前规划学习路径</p>
+            </div>
+
+            <div class="relative">
+                <!-- 时间轴线 -->
+                <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-green-500/50 via-amber-500/50 to-purple-500/50 md:-translate-x-1/2"></div>
+
+                <!-- 探索周 - 已发售 -->
+                <div class="relative flex items-start gap-6 mb-12 opacity-0 timeline-item">
+                    <div class="hidden md:flex flex-1 justify-end text-right pr-8 pt-2">
+                        <div>
+                            <span class="text-sm font-bold text-green-400">现已发售</span>
+                            <p class="text-xs text-purple-200/40 mt-1">随时可加入</p>
+                        </div>
+                    </div>
+                    <div class="relative z-10 flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/30 border-2 border-white/10">
+                            <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 pl-2 md:pl-8 pt-2">
+                        <div class="glass-card rounded-2xl p-5 md:hidden mb-2">
+                            <span class="text-sm font-bold text-green-400">现已发售</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">探索周</h3>
+                        <p class="text-sm text-purple-200/50">AI时代的个人战略 · 入门启蒙</p>
+                        <div class="mt-3 flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs border border-green-500/20">¥98 / 7天</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-purple-200/40 text-xs border border-white/10">社群陪伴</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 职业篇 - 6月 -->
+                <div class="relative flex items-start gap-6 mb-12 opacity-0 timeline-item">
+                    <div class="hidden md:flex flex-1 justify-end text-right pr-8 pt-2">
+                        <div>
+                            <span class="text-sm font-bold text-amber-400">预计 2026年6月</span>
+                            <p class="text-xs text-purple-200/40 mt-1">即将开启</p>
+                        </div>
+                    </div>
+                    <div class="relative z-10 flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/30 border-2 border-white/10 animate-pulse">
+                            <i data-lucide="clock" class="w-5 h-5 text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 pl-2 md:pl-8 pt-2">
+                        <div class="glass-card rounded-2xl p-5 md:hidden mb-2">
+                            <span class="text-sm font-bold text-amber-400">预计 2026年6月</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">职业篇 / 家庭篇 / 子女篇 / 健康篇</h3>
+                        <p class="text-sm text-purple-200/50">AI时代的个人战略 · 进阶深度</p>
+                        <div class="mt-3 flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs border border-amber-500/20">¥398 / 14-21天</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-purple-200/40 text-xs border border-white/10">职场突围</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 实战营 - 7月 -->
+                <div class="relative flex items-start gap-6 mb-12 opacity-0 timeline-item">
+                    <div class="hidden md:flex flex-1 justify-end text-right pr-8 pt-2">
+                        <div>
+                            <span class="text-sm font-bold text-purple-300">预计 2026年7月</span>
+                            <p class="text-xs text-purple-200/40 mt-1">敬请期待</p>
+                        </div>
+                    </div>
+                    <div class="relative z-10 flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center shadow-lg shadow-purple-500/30 border-2 border-white/10">
+                            <i data-lucide="calendar" class="w-5 h-5 text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 pl-2 md:pl-8 pt-2">
+                        <div class="glass-card rounded-2xl p-5 md:hidden mb-2">
+                            <span class="text-sm font-bold text-purple-300">预计 2026年7月</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">落地实战营</h3>
+                        <p class="text-sm text-purple-200/50">个人战略 · 线下+线上深度融合</p>
+                        <div class="mt-3 flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-300 text-xs border border-purple-500/20">¥3,000~10,000</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-purple-200/40 text-xs border border-white/10">班级运营</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 规划师 - 7月 -->
+                <div class="relative flex items-start gap-6 opacity-0 timeline-item">
+                    <div class="hidden md:flex flex-1 justify-end text-right pr-8 pt-2">
+                        <div>
+                            <span class="text-sm font-bold text-indigo-300">预计 2026年7月</span>
+                            <p class="text-xs text-purple-200/40 mt-1">专业认证</p>
+                        </div>
+                    </div>
+                    <div class="relative z-10 flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 border-2 border-white/10">
+                            <i data-lucide="award" class="w-5 h-5 text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 pl-2 md:pl-8 pt-2">
+                        <div class="glass-card rounded-2xl p-5 md:hidden mb-2">
+                            <span class="text-sm font-bold text-indigo-300">预计 2026年7月</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">个人战略规划师</h3>
+                        <p class="text-sm text-purple-200/50">专业认证 · 长期陪伴体系</p>
+                        <div class="mt-3 flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-xs border border-indigo-500/20">¥20,000~50,000 / 1年+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="relative z-10 py-24 px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="glass-card rounded-3xl p-10 md:p-16 relative overflow-hidden opacity-0" id="cta-card">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-600/20 via-transparent to-indigo-600/20 pointer-events-none"></div>
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center mx-auto mb-6 shadow-xl shadow-purple-500/30">
+                        <i data-lucide="rocket" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 serif">开启你的战略进化之旅</h2>
+                    <p class="text-purple-200/60 mb-8 max-w-lg mx-auto">
+                        从98元的探索周开始，逐步进阶到职业规划师认证，<br class="hidden md:block">
+                        让AI成为你战略升级的加速器
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button class="px-8 py-4 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold hover:shadow-2xl hover:shadow-purple-500/40 transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+                            <span>立即加入探索周</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                        <button class="px-8 py-4 rounded-2xl glass-card text-purple-200 font-semibold hover:bg-white/5 transition-all flex items-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>咨询课程顾问</span>
+                        </button>
+                    </div>
+                    <p class="mt-6 text-xs text-purple-200/30">
+                        探索周已发售 · 职业篇预计6月上线 · 实战营与规划师预计7月上线
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-12 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
+                    <i data-lucide="compass" class="w-4 h-4 text-white"></i>
+                </div>
+                <span class="text-lg font-bold text-gradient serif">个人战略</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-purple-200/40">
+                <a href="#" class="hover:text-purple-300 transition-colors">产品体系</a>
+                <a href="#" class="hover:text-purple-300 transition-colors">方法论</a>
+                <a href="#" class="hover:text-purple-300 transition-colors">关于我们</a>
+                <a href="#" class="hover:text-purple-300 transition-colors">联系方式</a>
+            </div>
+            <div class="text-xs text-purple-200/20">
+                 个人战略导航系统 · AI时代战略赋能
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化 Lucide 图标
+        lucide.createIcons();
+
+        // 注册 ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero 动画
+        const heroTl = gsap.timeline({ delay: 0.3 });
+        heroTl.to('#hero-badge', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+              .to('#hero-title', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=0.5')
+              .to('#hero-desc', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6')
+              .to('#hero-cta', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+              .to('#orbit-1', { opacity: 1, duration: 1.5, ease: 'power2.out' }, '-=1')
+              .to('#orbit-2', { opacity: 1, duration: 1.5, ease: 'power2.out' }, '-=1.2');
+
+        // 轨道旋转动画
+        gsap.to('#orbit-1', { rotation: 360, duration: 30, repeat: -1, ease: 'none' });
+        gsap.to('#orbit-2', { rotation: -360, duration: 25, repeat: -1, ease: 'none' });
+
+        // Section Titles
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.to(title, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: title,
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        gsap.utils.toArray('.section-subtitle').forEach(sub => {
+            gsap.to(sub, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: 0.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: sub,
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        // Product Cards - 交错动画
+        gsap.utils.toArray('.product-card').forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: i * 0.15,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        // Comparison Table
+        gsap.to('#comparison-table', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '#comparison-table',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+        // Methodology Cards
+        gsap.utils.toArray('.methodology-card').forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                x: 0,
+                duration: 0.9,
+                delay: i * 0.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        // Timeline Items
+        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1,
+                x: 0,
+                duration: 0.8,
+                delay: i * 0.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        // CTA Card
+        gsap.to('#cta-card', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '#cta-card',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+        // 粒子背景
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 3 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                particle.style.animation = `float ${Math.random() * 10 + 10}s ease-in-out infinite`;
+                particle.style.animationDelay = `-${Math.random() * 10}s`;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // 鼠标跟随光效
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.cursor-glow');
+            if (!cursor) {
+                const newCursor = document.createElement('div');
+                newCursor.className = 'cursor-glow fixed pointer-events-none z-50 w-64 h-64 rounded-full bg-purple-500/10 blur-3xl';
+                newCursor.style.transform = 'translate(-50%, -50%)';
+                document.body.appendChild(newCursor);
+            }
+            const glow = document.querySelector('.cursor-glow');
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
